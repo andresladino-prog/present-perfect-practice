@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Practice 4 – Present Perfect vs. Past Simple</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #2d6a4f;
+    --green-light: #52b788;
+    --green-pale: #d8f3dc;
+    --gold: #f4a261;
+    --ink: #1a1a2e;
+    --paper: #f9f6f0;
+    --paper2: #fffdf8;
+    --muted: #6b7280;
+    --reveal-bg: #2d6a4f;
+    --reveal-text: #ffffff;
+    --shadow: 0 4px 24px rgba(45,106,79,0.13);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--paper);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  /* Subtle grid texture */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(45,106,79,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(45,106,79,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--green);
+    color: #fff;
+    padding: 28px 48px 24px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    right: -40px; top: -40px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+  }
+  .badge {
+    background: var(--gold);
+    color: var(--ink);
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 2.2rem;
+    width: 64px; height: 64px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+  }
+  .header-text h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  .header-text p {
+    margin-top: 6px;
+    font-size: 0.95rem;
+    opacity: 0.82;
+    font-weight: 300;
+  }
+
+  /* ── CONTROLS BAR ── */
+  .controls {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--paper2);
+    border-bottom: 2px solid var(--green-pale);
+    padding: 14px 48px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    box-shadow: 0 2px 12px rgba(45,106,79,0.08);
+  }
+
+  .controls-label {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    margin-right: 4px;
+  }
+
+  .btn {
+    border: none;
+    border-radius: 8px;
+    padding: 9px 20px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all .18s ease;
+    letter-spacing: .02em;
+  }
+  .btn-primary {
+    background: var(--green);
+    color: #fff;
+  }
+  .btn-primary:hover { background: #235c40; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(45,106,79,0.25); }
+  .btn-primary:active { transform: translateY(0); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--green);
+    border: 2px solid var(--green);
+  }
+  .btn-outline:hover { background: var(--green-pale); }
+
+  .btn-gold {
+    background: var(--gold);
+    color: var(--ink);
+  }
+  .btn-gold:hover { background: #e8904e; transform: translateY(-1px); }
+
+  .btn-danger {
+    background: transparent;
+    color: #c0392b;
+    border: 2px solid #c0392b;
+  }
+  .btn-danger:hover { background: #fdecea; }
+
+  .counter {
+    margin-left: auto;
+    font-size: 0.88rem;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .counter span { color: var(--green); font-weight: 700; }
+
+  /* ── EXERCISE AREA ── */
+  .exercise {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    margin: 36px auto 48px;
+    padding: 0 32px;
+  }
+
+  .instruction {
+    background: var(--paper2);
+    border-left: 5px solid var(--green-light);
+    border-radius: 0 12px 12px 0;
+    padding: 16px 24px;
+    font-size: 1.02rem;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 32px;
+    box-shadow: var(--shadow);
+  }
+
+  .items-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  /* ── SENTENCE ITEM ── */
+  .item {
+    background: var(--paper2);
+    border: 1.5px solid #e8e2d6;
+    border-radius: 14px;
+    padding: 18px 24px;
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    box-shadow: 0 2px 10px rgba(45,106,79,0.06);
+    transition: border-color .2s, box-shadow .2s;
+    animation: fadeSlide .35s ease both;
+  }
+  @keyframes fadeSlide {
+    from { opacity:0; transform: translateY(10px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+
+  .item:hover { border-color: var(--green-light); box-shadow: 0 4px 18px rgba(45,106,79,0.12); }
+
+  .item.revealed {
+    border-color: var(--green);
+    background: #f0faf4;
+  }
+
+  .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--green-light);
+    width: 28px;
+    flex-shrink: 0;
+    padding-top: 1px;
+  }
+
+  .sentence {
+    flex: 1;
+    font-size: 1.05rem;
+    line-height: 1.75;
+  }
+
+  /* Blank placeholder */
+  .blank {
+    display: inline-block;
+    min-width: 120px;
+    border-bottom: 2.5px solid var(--muted);
+    margin: 0 4px;
+    vertical-align: bottom;
+    text-align: center;
+    font-weight: 500;
+    color: transparent;
+    transition: all .35s cubic-bezier(.34,1.56,.64,1);
+    position: relative;
+    padding: 0 6px;
+  }
+
+  /* Answer revealed */
+  .blank.show {
+    color: var(--reveal-text);
+    background: var(--reveal-bg);
+    border-color: var(--reveal-bg);
+    border-radius: 6px;
+    padding: 2px 10px;
+    box-shadow: 0 3px 10px rgba(45,106,79,0.25);
+  }
+
+  /* tense tag */
+  .tense-tag {
+    font-size: 0.7rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    padding: 2px 7px;
+    border-radius: 4px;
+    vertical-align: middle;
+    margin-left: 3px;
+    opacity: 0;
+    transition: opacity .3s .1s;
+  }
+  .tense-tag.pp { background: #dbeafe; color: #1d4ed8; }
+  .tense-tag.ps { background: #fef9c3; color: #854d0e; }
+  .blank.show + .tense-tag { opacity: 1; }
+  /* when tag is inside the blank flow, handle inline */
+
+  .reveal-btn {
+    flex-shrink: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    font-size: 1.2rem;
+    color: var(--muted);
+    transition: background .15s, color .15s, transform .15s;
+  }
+  .reveal-btn:hover { background: var(--green-pale); color: var(--green); transform: scale(1.12); }
+  .reveal-btn.done { color: var(--green); }
+
+  /* ── PROGRESS BAR ── */
+  .progress-wrap {
+    background: #e5e7eb;
+    border-radius: 100px;
+    height: 8px;
+    overflow: hidden;
+    margin: 0 48px 0;
+    flex: 1;
+    max-width: 240px;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--green-light), var(--green));
+    border-radius: 100px;
+    transition: width .4s ease;
+  }
+
+  /* ── CONFETTI ── */
+  .confetti-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  @media (max-width: 640px) {
+    .header { padding: 20px 20px; }
+    .controls { padding: 12px 20px; }
+    .exercise { padding: 0 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="badge">5</div>
+  <div class="header-text">
+    <h1>Practice 4 – Present Perfect vs. Past Simple</h1>
+    <p>English Level III &nbsp;·&nbsp; Put the verbs in brackets in the correct form</p>
+  </div>
+</header>
+
+<nav class="controls">
+  <span class="controls-label">Reveal:</span>
+  <button class="btn btn-primary" onclick="revealNext()">▶ Next answer</button>
+  <button class="btn btn-outline" onclick="revealAll()">Show all</button>
+  <div class="progress-wrap"><div class="progress-bar" id="progBar"></div></div>
+  <button class="btn btn-danger" onclick="resetAll()">↺ Reset</button>
+  <div class="counter">Revealed: <span id="cnt">0</span> / <span id="total"></span></div>
+</nav>
+
+<main class="exercise">
+  <div class="instruction">
+    Put the verbs in brackets in the correct form, <strong>present perfect</strong> or <strong>past simple</strong>:
+  </div>
+  <ol class="items-list" id="list"></ol>
+</main>
+
+<canvas class="confetti-canvas" id="confettiCanvas"></canvas>
+
+<script>
+/* ── DATA ──────────────────────────────────────────── */
+// Each sentence: array of parts.
+// String = plain text
+// {blank, answer, tense} = fill-in (tense: 'pp'|'ps')
+const sentences = [
+  {
+    parts: [
+      "The film we ",
+      {blank:"(see)", answer:"saw", tense:"ps"},
+      " at the cinema last night was awful."
+    ]
+  },
+  {
+    parts: [
+      "It ",
+      {blank:"(not/rain)", answer:"hasn't rained", tense:"pp"},
+      " so far this week."
+    ]
+  },
+  {
+    parts: [
+      "I ",
+      {blank:"(graduate)", answer:"graduated", tense:"ps"},
+      " from university in 2001."
+    ]
+  },
+  {
+    parts: [
+      "Martin ",
+      {blank:"(not/earn)", answer:"didn't earn", tense:"ps"},
+      " much money last year."
+    ]
+  },
+  {
+    parts: [
+      "Daniel's English ",
+      {blank:"(improve)", answer:"has improved", tense:"pp"},
+      " a lot since last month."
+    ]
+  },
+  {
+    parts: [
+      "I ",
+      {blank:"(learn)", answer:"learned", tense:"ps"},
+      " Spanish about 10 years ago, but I ",
+      {blank:"(forget)", answer:"have forgotten", tense:"pp"},
+      " most of it."
+    ]
+  },
+  {
+    parts: [
+      "I ",
+      {blank:"(send)", answer:"sent", tense:"ps"},
+      " you an email last night. ",
+      {blank:"(you/read)", answer:"Have you read", tense:"pp"},
+      " it yet?"
+    ]
+  },
+  {
+    parts: [
+      "Help! Somebody ",
+      {blank:"(steal)", answer:"has stolen", tense:"pp"},
+      " my mobile."
+    ]
+  },
+  {
+    parts: [
+      "I ",
+      {blank:"(never/go)", answer:"have never been", tense:"pp"},
+      " to Brazil, but I ",
+      {blank:"(go)", answer:"went", tense:"ps"},
+      " to Peru last year on holiday."
+    ]
+  },
+  {
+    parts: [
+      {blank:"(you/see)", answer:"Have you seen", tense:"pp"},
+      " my new iPhone? I ",
+      {blank:"(buy)", answer:"bought", tense:"ps"},
+      " it yesterday."
+    ]
+  },
+  {
+    parts: [
+      {blank:"(you/see)", answer:"Did you see", tense:"ps"},
+      " the match last night? It ",
+      {blank:"(be)", answer:"was", tense:"ps"},
+      " a fantastic game."
+    ]
+  },
+  {
+    parts: [
+      "Akihiro ",
+      {blank:"(just/leave)", answer:"has just left", tense:"pp"},
+      ". He ",
+      {blank:"(be)", answer:"was", tense:"ps"},
+      " here earlier."
+    ]
+  },
+  {
+    parts: [
+      "I ",
+      {blank:"(never/meet)", answer:"never met", tense:"ps"},
+      " my grandmother. She ",
+      {blank:"(die)", answer:"died", tense:"ps"},
+      " when I ",
+      {blank:"(be)", answer:"was", tense:"ps"},
+      " still a baby."
+    ]
+  },
+  {
+    parts: [
+      "I ",
+      {blank:"(attend)", answer:"attended", tense:"ps"},
+      " my first job interview 10 years ago. Since then, I ",
+      {blank:"(work)", answer:"have worked", tense:"pp"},
+      " for several multinational companies."
+    ]
+  }
+];
+
+/* ── BUILD DOM ──────────────────────────────────────── */
+const list = document.getElementById('list');
+let allBlanks = []; // [{el, answered}]
+
+sentences.forEach((s, i) => {
+  const li = document.createElement('li');
+  li.className = 'item';
+  li.style.animationDelay = (i * 0.04) + 's';
+
+  const num = document.createElement('span');
+  num.className = 'num';
+  num.textContent = i + 1;
+
+  const sentence = document.createElement('span');
+  sentence.className = 'sentence';
+
+  s.parts.forEach(part => {
+    if (typeof part === 'string') {
+      sentence.appendChild(document.createTextNode(part));
+    } else {
+      // blank
+      const wrap = document.createElement('span');
+      wrap.style.display = 'inline-block';
+
+      const blank = document.createElement('span');
+      blank.className = 'blank';
+      blank.dataset.answer = part.answer;
+      blank.dataset.tense = part.tense;
+      blank.textContent = part.answer; // text hidden via color:transparent until revealed
+
+      const tag = document.createElement('span');
+      tag.className = 'tense-tag ' + part.tense;
+      tag.textContent = part.tense === 'pp' ? 'Pres. Perfect' : 'Past Simple';
+
+      wrap.appendChild(blank);
+      wrap.appendChild(tag);
+      sentence.appendChild(wrap);
+
+      allBlanks.push({ el: blank, tagEl: tag, answered: false, item: li });
+    }
+  });
+
+  const btn = document.createElement('button');
+  btn.className = 'reveal-btn';
+  btn.title = 'Reveal this sentence';
+  btn.innerHTML = '👁';
+  btn.addEventListener('click', () => revealItem(li));
+
+  li.appendChild(num);
+  li.appendChild(sentence);
+  li.appendChild(btn);
+  list.appendChild(li);
+});
+
+document.getElementById('total').textContent = allBlanks.length;
+
+/* ── REVEAL LOGIC ───────────────────────────────────── */
+let revealIndex = 0;
+
+function revealBlank(blankObj) {
+  if (blankObj.answered) return;
+  blankObj.el.classList.add('show');
+  blankObj.answered = true;
+  revealIndex++;
+  updateUI();
+}
+
+function revealNext() {
+  const next = allBlanks.find(b => !b.answered);
+  if (!next) return;
+  revealBlank(next);
+  // scroll to item
+  next.item.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  // mark item border
+  const anyLeft = allBlanks.some(b => !b.answered && b.item === next.item);
+  if (!anyLeft) next.item.classList.add('revealed');
+}
+
+function revealItem(li) {
+  allBlanks.filter(b => b.item === li && !b.answered).forEach(b => revealBlank(b));
+  li.classList.add('revealed');
+  li.querySelector('.reveal-btn').classList.add('done');
+}
+
+function revealAll() {
+  allBlanks.forEach(b => revealBlank(b));
+  document.querySelectorAll('.item').forEach(el => {
+    el.classList.add('revealed');
+    el.querySelector('.reveal-btn').classList.add('done');
+  });
+  celebrate();
+}
+
+function resetAll() {
+  allBlanks.forEach(b => {
+    b.el.classList.remove('show');
+    b.answered = false;
+  });
+  document.querySelectorAll('.item').forEach(el => {
+    el.classList.remove('revealed');
+    el.querySelector('.reveal-btn').classList.remove('done');
+  });
+  revealIndex = 0;
+  updateUI();
+}
+
+function updateUI() {
+  const revealed = allBlanks.filter(b => b.answered).length;
+  const total = allBlanks.length;
+  document.getElementById('cnt').textContent = revealed;
+  document.getElementById('progBar').style.width = (revealed / total * 100) + '%';
+  if (revealed === total) celebrate();
+}
+
+/* ── CONFETTI ───────────────────────────────────────── */
+function celebrate() {
+  const canvas = document.getElementById('confettiCanvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const pieces = Array.from({length: 80}, () => ({
+    x: Math.random() * canvas.width,
+    y: -20,
+    r: 6 + Math.random() * 8,
+    color: ['#2d6a4f','#52b788','#f4a261','#d8f3dc','#1b4332','#ffd166'][Math.floor(Math.random()*6)],
+    vx: (Math.random()-0.5)*4,
+    vy: 3 + Math.random()*4,
+    rot: Math.random()*360,
+    rv: (Math.random()-0.5)*8
+  }));
+
+  let frame;
+  function draw() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    pieces.forEach(p => {
+      p.x += p.vx; p.y += p.vy; p.rot += p.rv; p.vy += 0.07;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot * Math.PI/180);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.r/2, -p.r/2, p.r, p.r*0.5);
+      ctx.restore();
+    });
+    if (pieces.some(p => p.y < canvas.height + 40)) frame = requestAnimationFrame(draw);
+    else ctx.clearRect(0,0,canvas.width,canvas.height);
+  }
+  cancelAnimationFrame(frame);
+  draw();
+}
+</script>
+</body>
+</html>
